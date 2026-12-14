@@ -1,0 +1,36 @@
+name: Build Android pilot
+
+on:
+  push:
+    branches: [android-twa-pilot]
+    paths: ['android/**', '.github/workflows/android-pilot.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install Android SDK and copy app icon
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          install -D icon-512.png android/src/main/res/drawable-nodpi/splitbooks_icon.png
+      - name: Build test APK and unsigned release bundle
+        run: gradle -p android assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splitbooks-android-pilot
+          path: |
+            android/build/outputs/apk/debug/*.apk
+            android/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
