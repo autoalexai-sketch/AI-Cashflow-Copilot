@@ -109,7 +109,7 @@
   .who .no li::before { content: "—"; position: absolute; left: 0; color: #8a8477; }
 
   .price { background: #fffefb; border: 2px solid #4338ca; border-radius: 18px; padding: 28px; max-width: 460px; }
-  .price .amount { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+  .price .amount { font-size: 38px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .price .per { font-size: 15px; color: #6b6659; font-weight: 500; }
   .price ul { list-style: none; margin: 16px 0 22px; }
   .price li { padding: 5px 0 5px 24px; position: relative; font-size: 15px; }
@@ -168,6 +168,10 @@
     .btn { display: block; text-align: center; }
     .cta-row { display: grid; }
   }
+  /* Hallmark audit 2026-12-19: visible keyboard focus, reduced motion, sticky-safe overflow guard. */
+  html, body { overflow-x: clip; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #4338ca; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
   <!-- PostHog (EU-hosted product analytics) — see privacy.html for disclosure.
        Project token is a write-only public key, safe to embed client-side.
@@ -256,7 +260,6 @@
       <p class="lead">Ty wziąłeś gotówkę od klienta. Wspólnik kupił materiały ze swojej karty. Kto komu ile jest winien na koniec miesiąca? SplitBooks liczy to za was — obaj widzicie te same liczby.</p>
       <div class="cta-row">
         <a href="/demo?tour=1" class="btn btn-primary">Zobacz przewodnik (2 min)</a>
-        <a href="/demo" class="btn btn-ghost">Demo bez rejestracji</a>
         <a href="/app" class="btn btn-ghost">Załóż konto</a>
       </div>
       <p class="cta-note">Bez karty. Bez instalacji. Działa w przeglądarce i na telefonie.</p>
@@ -299,19 +302,19 @@
         <div>
           <div class="shot">
             <div class="s-head"><span class="s-title">Kowalski — czyszczenie kostki</span><span class="s-pill">Projekt</span></div>
-            <div class="s-row"><div class="top"><span class="s-name">Wynik projektu</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Przychody 8 400 zł · Koszty 3 200 zł</div></div>
+            <div class="s-row"><div class="top"><span class="s-name">Wynik projektu</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Przychody 8 400 zł · Koszty 3 200 zł · Rezerwa 520 zł</div></div>
             <div class="s-split">
               <div class="s-part">
                 <div class="who">Oleksandr · 50%</div>
                 <div class="s-line"><span>za pracę</span><b>1 200 zł</b></div>
-                <div class="s-line"><span>udział w zysku</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>razem</span><b>2 890 zł</b></div>
+                <div class="s-line"><span>udział w zysku</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>razem</span><b>2 640 zł</b></div>
               </div>
               <div class="s-part">
                 <div class="who">Bruno · 50%</div>
                 <div class="s-line"><span>za pracę</span><b>600 zł</b></div>
-                <div class="s-line"><span>udział w zysku</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>razem</span><b>2 290 zł</b></div>
+                <div class="s-line"><span>udział w zysku</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>razem</span><b>2 040 zł</b></div>
               </div>
             </div>
           </div>
@@ -392,7 +395,6 @@
       <p class="lead">Ти взяв готівку від клієнта. Партнер купив матеріали своєю карткою. Хто кому скільки винен наприкінці місяця? SplitBooks рахує це за вас — обидва бачите однакові цифри.</p>
       <div class="cta-row">
         <a href="/demo?tour=1" class="btn btn-primary">Подивитись екскурсію (2 хв)</a>
-        <a href="/demo" class="btn btn-ghost">Демо без реєстрації</a>
         <a href="/app" class="btn btn-ghost">Створити акаунт</a>
       </div>
       <p class="cta-note">Без картки. Без встановлення. Працює у браузері та на телефоні.</p>
@@ -435,19 +437,19 @@
         <div>
           <div class="shot">
             <div class="s-head"><span class="s-title">Kowalski — czyszczenie kostki</span><span class="s-pill">Проєкт</span></div>
-            <div class="s-row"><div class="top"><span class="s-name">Результат проєкту</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Дохід 8 400 zł · Витрати 3 200 zł</div></div>
+            <div class="s-row"><div class="top"><span class="s-name">Результат проєкту</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Дохід 8 400 zł · Витрати 3 200 zł · Резерв 520 zł</div></div>
             <div class="s-split">
               <div class="s-part">
                 <div class="who">Oleksandr · 50%</div>
                 <div class="s-line"><span>за роботу</span><b>1 200 zł</b></div>
-                <div class="s-line"><span>частка прибутку</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>разом</span><b>2 890 zł</b></div>
+                <div class="s-line"><span>частка прибутку</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>разом</span><b>2 640 zł</b></div>
               </div>
               <div class="s-part">
                 <div class="who">Bruno · 50%</div>
                 <div class="s-line"><span>за роботу</span><b>600 zł</b></div>
-                <div class="s-line"><span>частка прибутку</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>разом</span><b>2 290 zł</b></div>
+                <div class="s-line"><span>частка прибутку</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>разом</span><b>2 040 zł</b></div>
               </div>
             </div>
           </div>
@@ -528,7 +530,6 @@
       <p class="lead">You took cash from a client. Your partner bought materials with their own card. Who owes whom at the end of the month? SplitBooks does the math — you both see the same numbers.</p>
       <div class="cta-row">
         <a href="/demo?tour=1" class="btn btn-primary">Take the tour (2 min)</a>
-        <a href="/demo" class="btn btn-ghost">Demo without signup</a>
         <a href="/app" class="btn btn-ghost">Create account</a>
       </div>
       <p class="cta-note">No card. No install. Works in the browser and on your phone.</p>
@@ -571,19 +572,19 @@
         <div>
           <div class="shot">
             <div class="s-head"><span class="s-title">Kowalski — czyszczenie kostki</span><span class="s-pill">Project</span></div>
-            <div class="s-row"><div class="top"><span class="s-name">Project result</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Income 8 400 zł · Expenses 3 200 zł</div></div>
+            <div class="s-row"><div class="top"><span class="s-name">Project result</span><span class="s-amt c-in">+5 200 zł</span></div><div class="s-sub">Income 8 400 zł · Expenses 3 200 zł · Tax reserve 520 zł</div></div>
             <div class="s-split">
               <div class="s-part">
                 <div class="who">Oleksandr · 50%</div>
                 <div class="s-line"><span>for work</span><b>1 200 zł</b></div>
-                <div class="s-line"><span>profit share</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>total</span><b>2 890 zł</b></div>
+                <div class="s-line"><span>profit share</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>total</span><b>2 640 zł</b></div>
               </div>
               <div class="s-part">
                 <div class="who">Bruno · 50%</div>
                 <div class="s-line"><span>for work</span><b>600 zł</b></div>
-                <div class="s-line"><span>profit share</span><b>1 690 zł <span class="s-ghost">(1 850)</span></b></div>
-                <div class="s-line s-total"><span>total</span><b>2 290 zł</b></div>
+                <div class="s-line"><span>profit share</span><b>1 440 zł <span class="s-ghost">(1 620)</span></b></div>
+                <div class="s-line s-total"><span>total</span><b>2 040 zł</b></div>
               </div>
             </div>
           </div>

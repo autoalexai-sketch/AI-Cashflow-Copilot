@@ -30,12 +30,16 @@
     h2 { margin-top: 2rem; }
     .plan-card { display:flex; flex-direction:column; height:100%; }
     .plan-feats { flex:1; }
+    /* Hallmark audit 2026-12-19: visible keyboard focus, reduced motion, sticky-safe overflow guard. */
+    html, body { overflow-x: clip; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body class="text-slate-100 min-h-screen">
   <div class="max-w-5xl mx-auto p-6 md:p-10">
     <a href="/" class="text-sm text-slate-400 hover:text-slate-200">&larr; Back to SplitBooks</a>
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Pricing</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Pricing</h1>
     <p class="text-slate-400 text-sm mb-8">Simple pricing for partners running a business together. Prices shown net, per month.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Currently in testing (beta):</strong> all plans are free during this period — no payment is charged, regardless of the plan shown below.</div>
@@ -72,7 +76,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Most popular</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Most popular</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/mo</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -89,7 +93,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Coming soon</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Coming soon</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/mo</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
@@ -113,7 +117,7 @@
 
     <hr class="border-slate-800 my-10" />
 
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Cennik</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Cennik</h1>
     <p class="text-slate-400 text-sm mb-8">Proste ceny dla wspólników prowadzących firmę razem. Ceny netto, za miesiąc.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Trwa okres testowy (beta):</strong> wszystkie plany są obecnie darmowe — opłata nie jest pobierana, niezależnie od planu pokazanego poniżej.</div>
@@ -150,7 +154,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Najpopularniejszy</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Najpopularniejszy</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/mies.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -167,7 +171,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Wkrótce</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Wkrótce</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/mies.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
@@ -191,7 +195,7 @@
 
     <hr class="border-slate-800 my-10" />
 
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Тарифи</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Тарифи</h1>
     <p class="text-slate-400 text-sm mb-8">Прості ціни для партнерів, які ведуть бізнес разом. Ціни вказані нетто, за місяць.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Триває тестовий період (бета):</strong> усі плани зараз безкоштовні — оплата не стягується, незалежно від плану, показаного нижче.</div>
@@ -228,7 +232,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Найпопулярніший</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Найпопулярніший</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/міс.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -245,7 +249,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Скоро</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Скоро</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/міс.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
