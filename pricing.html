@@ -30,12 +30,16 @@
     h2 { margin-top: 2rem; }
     .plan-card { display:flex; flex-direction:column; height:100%; }
     .plan-feats { flex:1; }
+    /* Hallmark audit 2026-12-19: visible keyboard focus, reduced motion, sticky-safe overflow guard. */
+    html, body { overflow-x: clip; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body class="text-slate-100 min-h-screen">
   <div class="max-w-5xl mx-auto p-6 md:p-10">
     <a href="/" class="text-sm text-slate-400 hover:text-slate-200">&larr; Back to SplitBooks</a>
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Pricing</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Pricing</h1>
     <p class="text-slate-400 text-sm mb-8">Simple pricing for partners running a business together. Prices shown net, per month.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Currently in testing (beta):</strong> all plans are free during this period — no payment is charged, regardless of the plan shown below.</div>
@@ -72,7 +76,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Most popular</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Most popular</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/mo</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -89,7 +93,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Coming soon</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Coming soon</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/mo</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
@@ -101,7 +105,7 @@
           <li>✓ Read-only accountant access</li>
           <li>✓ Priority SLA support</li>
         </ul>
-        <a href="mailto:support@ai-consilium.com?subject=SplitBooks%20Team%20plan%20interest&body=Hi%2C%20I%27m%20interested%20in%20the%20Team%20plan%20for%20SplitBooks.%20We%20have%20___%20partners%20/%20___%20companies." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — coming soon, leave a request</a>
+        <a href="mailto:support@splitbooks.pl?subject=SplitBooks%20Team%20plan%20interest&body=Hi%2C%20I%27m%20interested%20in%20the%20Team%20plan%20for%20SplitBooks.%20We%20have%20___%20partners%20/%20___%20companies." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — coming soon, leave a request</a>
       </div>
     </div>
 
@@ -113,7 +117,7 @@
 
     <hr class="border-slate-800 my-10" />
 
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Cennik</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Cennik</h1>
     <p class="text-slate-400 text-sm mb-8">Proste ceny dla wspólników prowadzących firmę razem. Ceny netto, za miesiąc.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Trwa okres testowy (beta):</strong> wszystkie plany są obecnie darmowe — opłata nie jest pobierana, niezależnie od planu pokazanego poniżej.</div>
@@ -150,7 +154,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Najpopularniejszy</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Najpopularniejszy</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/mies.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -167,7 +171,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Wkrótce</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Wkrótce</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/mies.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
@@ -179,7 +183,7 @@
           <li>✓ Dostęp tylko do odczytu dla księgowego</li>
           <li>✓ Priorytetowe SLA</li>
         </ul>
-        <a href="mailto:support@ai-consilium.com?subject=Zainteresowanie%20planem%20Team%20SplitBooks&body=Cze%C5%9B%C4%87%2C%20jestem%20zainteresowany%2Fa%20planem%20Team%20w%20SplitBooks.%20Mamy%20___%20wsp%C3%B3lnik%C3%B3w%20%2F%20___%20firm." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — wkrótce, zostaw zgłoszenie</a>
+        <a href="mailto:support@splitbooks.pl?subject=Zainteresowanie%20planem%20Team%20SplitBooks&body=Cze%C5%9B%C4%87%2C%20jestem%20zainteresowany%2Fa%20planem%20Team%20w%20SplitBooks.%20Mamy%20___%20wsp%C3%B3lnik%C3%B3w%20%2F%20___%20firm." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — wkrótce, zostaw zgłoszenie</a>
       </div>
     </div>
 
@@ -191,7 +195,7 @@
 
     <hr class="border-slate-800 my-10" />
 
-    <h1 class="text-3xl font-black mt-4 mb-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Тарифи</h1>
+    <h1 class="text-3xl font-black mt-4 mb-2 text-indigo-400">Тарифи</h1>
     <p class="text-slate-400 text-sm mb-8">Прості ціни для партнерів, які ведуть бізнес разом. Ціни вказані нетто, за місяць.</p>
 
     <div class="glass border border-amber-500/40 rounded-2xl p-4 mb-6 text-sm text-amber-200"><strong>Триває тестовий період (бета):</strong> усі плани зараз безкоштовні — оплата не стягується, незалежно від плану, показаного нижче.</div>
@@ -228,7 +232,7 @@
       </div>
 
       <div class="plan-card glass border-2 border-indigo-500/60 rounded-2xl p-5 relative">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-indigo-600 text-white px-2 py-1 rounded-full">Найпопулярніший</div>
+        <div class="absolute -top-3 left-5 text-xs font-semibold bg-indigo-600 text-white px-2 py-1 rounded-full">Найпопулярніший</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Pro</div>
         <div class="text-3xl font-black mt-2">59 zł<span class="text-sm font-normal text-slate-500">/міс.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €14</div>
@@ -245,7 +249,7 @@
       </div>
 
       <div class="plan-card glass border border-slate-800 rounded-2xl p-5 relative opacity-90">
-        <div class="absolute -top-3 left-5 text-[10px] uppercase tracking-wide bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Скоро</div>
+        <div class="absolute -top-3 left-5 text-xs bg-amber-500/90 text-slate-950 px-2 py-1 rounded-full font-semibold">Скоро</div>
         <div class="text-sm font-semibold text-slate-300 mt-1">Team</div>
         <div class="text-3xl font-black mt-2">129 zł<span class="text-sm font-normal text-slate-500">/міс.</span></div>
         <div class="text-xs text-slate-500 mb-4">≈ €29</div>
@@ -257,7 +261,7 @@
           <li>✓ Доступ лише для читання для бухгалтера</li>
           <li>✓ Пріоритетна SLA підтримка</li>
         </ul>
-        <a href="mailto:support@ai-consilium.com?subject=%D0%97%D0%B0%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D1%96%D1%81%D1%82%D1%8C%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%BE%D0%BC%20Team%20SplitBooks&body=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BB%D0%B0%D0%BD%20Team%20%D1%83%20SplitBooks.%20%D0%A3%20%D0%BD%D0%B0%D1%81%20___%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D0%B5%D1%80%D1%96%D0%B2%20/%20___%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%96%D0%B9." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — скоро, залишити заявку</a>
+        <a href="mailto:support@splitbooks.pl?subject=%D0%97%D0%B0%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D1%96%D1%81%D1%82%D1%8C%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%BE%D0%BC%20Team%20SplitBooks&body=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%BC%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BB%D0%B0%D0%BD%20Team%20%D1%83%20SplitBooks.%20%D0%A3%20%D0%BD%D0%B0%D1%81%20___%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D0%B5%D1%80%D1%96%D0%B2%20/%20___%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%96%D0%B9." class="text-center py-2.5 px-4 rounded-2xl border border-amber-500/50 text-amber-300 hover:bg-amber-500/10 font-semibold text-sm no-underline">Team — скоро, залишити заявку</a>
       </div>
     </div>
 
@@ -272,7 +276,7 @@
       <a href="/privacy" class="hover:text-slate-300 underline">Privacy Policy</a>
       <a href="/terms" class="hover:text-slate-300 underline">Terms of Use</a>
       <a href="/help" class="hover:text-slate-300 underline">Guide</a>
-      <a href="mailto:support@ai-consilium.com" class="hover:text-slate-300 underline">support@ai-consilium.com</a>
+      <a href="mailto:support@splitbooks.pl" class="hover:text-slate-300 underline">support@splitbooks.pl</a>
     </footer>
   </div>
 </body>

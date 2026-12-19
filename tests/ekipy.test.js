@@ -33,6 +33,6 @@ test('ekipy: listed in sitemap and .html redirects to clean URL', () => {
 
 test('ekipy: offers a free Excel transfer by email, with how the file is used', () => {
   assert.match(html, /Masz wszystko w Excelu\?/);
-  assert.match(html, /href="mailto:support@ai-consilium\.com\?subject=/);
+  assert.match(html, /href="mailto:support@splitbooks\.pl\?subject=/);
   assert.match(html, /tylko do przeniesienia danych/);
 });
