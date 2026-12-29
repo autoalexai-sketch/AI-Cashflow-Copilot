@@ -188,6 +188,19 @@
       if (localStorage.getItem('sb_cookie_consent') === 'accepted') initPostHogWhenIdle();
     } catch (e) {}
   </script>
+  <script>
+    // Carry utm_* tags from this page to /app and /demo links. They stay in the
+    // address only (nothing is stored), so the source survives when the visitor
+    // accepts analytics later. A link's own utm_* tags win.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="/app"], a[href^="/demo"]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('utm_') !== -1) return;
+      var tags = location.search.slice(1).split('&').filter(function (p) { return p.indexOf('utm_') === 0; });
+      if (tags.length) a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + tags.join('&'));
+    }, true);
+  </script>
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col">
   <div id="sbCookieBanner" class="fixed inset-x-0 bottom-0 z-50 hidden p-4">
