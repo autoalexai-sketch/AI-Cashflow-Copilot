@@ -595,7 +595,7 @@
         </div>
         <div class="mt-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-300" id="monthlySummary"></div>
         <div id="monthExplain" class="hidden mt-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-300"></div>
-        <div id="monthLockedBadge" class="hidden mt-3 rounded-2xl border border-amber-700/40 bg-amber-500/10 p-3 text-sm text-amber-400" data-i18n="monthLockedBadge">This month is locked — no further changes are possible.</div>
+        <div id="monthLockedBadge" class="hidden mt-3 rounded-2xl border border-amber-700/40 bg-amber-500/10 p-3 text-sm text-amber-400"></div>
       </section>
 
       <section id="view-settings" class="xl:col-span-12 hidden grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -801,6 +801,34 @@
     </div>
   </div>
 
+  <div id="closeMonthModal" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold" data-i18n="closeMonthTitle">Close a month</h3>
+        <button type="button" id="closeCloseMonthModal" class="px-3 py-1 rounded-xl bg-slate-800" aria-label="Close">×</button>
+      </div>
+      <form id="closeMonthForm" class="grid grid-cols-1 gap-4">
+        <div>
+          <label for="closeMonthSelect" class="text-xs text-slate-400" data-i18n="closeMonthPick">Which month are you closing?</label>
+          <select id="closeMonthSelect" required class="select w-full rounded-2xl px-4 py-3 mt-1"></select>
+        </div>
+        <div id="closeMonthWarning" class="hidden rounded-2xl border border-rose-700/60 bg-rose-500/10 p-4 space-y-2" role="alert">
+          <p id="closeMonthHeadline" class="font-bold text-rose-400"></p>
+          <p class="text-sm text-slate-300" data-i18n="closeMonthEffect">Entries dated in this month can no longer be added, edited, approved or deleted. Add every receipt first.</p>
+          <p id="closeMonthOpenItems" class="hidden text-sm font-semibold text-amber-400"></p>
+        </div>
+        <label class="flex items-start gap-3 text-sm text-slate-300">
+          <input id="closeMonthUnderstand" type="checkbox" disabled class="mt-1">
+          <span data-i18n="closeMonthUnderstand">I understand and I have checked this month.</span>
+        </label>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="closeMonthCancel" class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 font-semibold" data-i18n="closeMonthCancel">Cancel</button>
+          <button type="submit" id="closeMonthSubmit" disabled class="flex-1 px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="editModal" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
     <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-6">
       <div class="flex justify-between items-center mb-4">
@@ -928,9 +956,10 @@
         deleteRequestsTitle:'Pending delete requests', btnApprove:'Approve', btnReject:'Reject', rejectTxConfirm:'Reject this entry? It will stop counting in the totals. It cannot be restored, only added again as a new entry.', rejectTxFailed:'Could not reject: the entry was already approved or rejected. The list has been refreshed.',
         deleteRequestConfirm:"You don't have permission to delete this directly. Send a delete request to the workspace owner for approval?",
         deleteRequestSent:'Delete request sent to the owner.', deleteRequestDuplicate:'A delete request for this transaction is already pending.',
-        reportGenerated:'Report downloaded.',receiptUploadFailed:'Could not attach the receipt. The transaction was not saved — please try again.',captchaNotReady:'Security check is still loading, please try again in a moment.',repTitle:'Report', repRate:'rate', repTotalRow:'TOTAL', monthLockConfirm:'Lock the current month? No further changes will be possible for transactions dated in this month.',
-        monthAlreadyLocked:'This month is already locked.', monthLockedBadge:'This month is locked — no further changes are possible.', monthLockedSuccess:'Month locked.',
+        reportGenerated:'Report downloaded.',receiptUploadFailed:'Could not attach the receipt. The transaction was not saved — please try again.',captchaNotReady:'Security check is still loading, please try again in a moment.',repTitle:'Report', repRate:'rate', repTotalRow:'TOTAL',
+        monthAlreadyLocked:'This month is already locked.', monthLockedSuccess:'Month locked.',
         monthUnlockConfirm:'Unlock the current month? Transactions dated in this month can be added and edited again.', monthUnlockedSuccess:'Month unlocked.',
+        closeMonthTitle:'Close a month', closeMonthPick:'Which month are you closing?', closeMonthChoose:'Choose a month', closeMonthLockedTag:'already closed', closeMonthCurrentTag:'still in progress', closeMonthForever:'{m} will be closed forever. It cannot be reopened.', closeMonthCurrent:'{m} is not over yet. You can reopen it until the end of the month. After that it stays closed forever.', closeMonthEffect:'Entries dated in this month can no longer be added, edited, approved or deleted. Add every receipt first.', closeMonthOpenItems:'Entries not yet paid or approved in this month: {n}. After closing you will not be able to change them.', closeMonthUnderstand:'I understand and I have checked this month.', closeMonthConfirm:'Close {m}', closeMonthCancel:'Cancel', monthClosedForever:'{m} is closed forever.', monthClosedCurrent:'{m} is closed. The owner can reopen it until the end of the month.', monthCloseTooLate:'This month can no longer be reopened.',
         taxRateBadgeLabel:'Rate', taxRateOwnerOnlyNote:'Only the workspace owner can change this.', taxRateSaved:'Tax rate saved.',
         newProjectTitle:'New project', newProjectNameLabel:'Project (e.g. client / address)', newProjectContractLabel:'Contract amount (optional)', newProjectContractHint:'Fill it in to see on the card how much the client still owes.', btnCreateProject:'Create', optNewProject:'+ New project…', projContract:'contract', projReceived:'received', projRemaining:'still owed', projPaidInFull:'paid in full', btnQuickExpense:'Expense with receipt', qeTitle:'Expense with receipt', qeTakePhoto:'Take a photo of the receipt', qeRetake:'Retake', qeStatusSolo:'Saved as paid — the receipt is in your hand.', qeStatusPartner:'Saved as paid. Your partner will see it in "To approve".', approvalTitle:'To approve — your partner\'s entries', approvalSubtitle:'Check what your partner recorded. Approval does not change any balance — it shows the entry was checked.', approvalMineWaiting:'{n} of your entries are waiting for your partner.', btnApprove:'Approve', noApprovals:'Nothing to approve — all your partner\'s entries are checked.', approvalBadge:'⏳ not approved', approvalBadgeTitle:'Not yet approved by the partner', whatsNewQuickTitle:'Expense with receipt — four taps', whatsNewQuickDesc:'Dashboard → “Expense with receipt”: photo, amount, project, save. It is saved as paid. Photos are shrunk before upload, so it is quick on mobile data.', whatsNewProjectTitle:'New project right from the form', whatsNewProjectDesc:'Pick “+ New project…” in the project list. Add the contract amount — the card shows what came in and what is still owed.', whatsNewApprovalTitle:'Your partner confirms your entries', whatsNewApprovalDesc:'With a partner, each of you sees the other’s new entries under “To approve”. It changes no balance — it shows what was checked. You can now also mark your partner’s entries as paid.', projectExists:'A project with this name already exists.', newCategoryPrompt:'Category name:',
         deleteProjectConfirm:'Delete project "{name}"? This cannot be undone.', projectDeleted:'Project deleted.', deleteProjectTitle:'Delete project',
@@ -979,9 +1008,10 @@
         deleteRequestsTitle:'Oczekujące prośby o usunięcie', btnApprove:'Zatwierdź', btnReject:'Odrzuć', rejectTxConfirm:'Odrzucić ten wpis? Przestanie być liczony w sumach. Nie można go przywrócić, można tylko dodać nowy.', rejectTxFailed:'Nie udało się odrzucić: wpis został już zatwierdzony lub odrzucony. Lista została odświeżona.',
         deleteRequestConfirm:'Nie masz uprawnień, by usunąć to bezpośrednio. Wysłać prośbę o usunięcie do właściciela workspace?',
         deleteRequestSent:'Prośba o usunięcie została wysłana do właściciela.', deleteRequestDuplicate:'Prośba o usunięcie tej transakcji już oczekuje.',
-        reportGenerated:'Raport pobrany.',receiptUploadFailed:'Nie udało się dołączyć paragonu. Transakcja nie została zapisana — spróbuj ponownie.',captchaNotReady:'Weryfikacja bezpieczeństwa jeszcze się ładuje, spróbuj ponownie za chwilę.',repTitle:'Raport', repRate:'stawka', repTotalRow:'RAZEM', monthLockConfirm:'Zablokować bieżący miesiąc? Zmiany transakcji z tego miesiąca nie będą już możliwe.',
-        monthAlreadyLocked:'Ten miesiąc jest już zablokowany.', monthLockedBadge:'Ten miesiąc jest zablokowany — zmiany nie są już możliwe.', monthLockedSuccess:'Miesiąc zablokowany.',
+        reportGenerated:'Raport pobrany.',receiptUploadFailed:'Nie udało się dołączyć paragonu. Transakcja nie została zapisana — spróbuj ponownie.',captchaNotReady:'Weryfikacja bezpieczeństwa jeszcze się ładuje, spróbuj ponownie za chwilę.',repTitle:'Raport', repRate:'stawka', repTotalRow:'RAZEM',
+        monthAlreadyLocked:'Ten miesiąc jest już zablokowany.', monthLockedSuccess:'Miesiąc zablokowany.',
         monthUnlockConfirm:'Odblokować bieżący miesiąc? Transakcje z tego miesiąca będzie można ponownie dodawać i edytować.', monthUnlockedSuccess:'Miesiąc odblokowany.',
+        closeMonthTitle:'Zamknięcie miesiąca', closeMonthPick:'Który miesiąc zamykasz?', closeMonthChoose:'Wybierz miesiąc', closeMonthLockedTag:'już zamknięty', closeMonthCurrentTag:'jeszcze trwa', closeMonthForever:'{m} zostanie zamknięty na zawsze. Nie będzie można go ponownie otworzyć.', closeMonthCurrent:'{m} jeszcze trwa. Możesz go ponownie otworzyć do końca miesiąca. Potem pozostanie zamknięty na zawsze.', closeMonthEffect:'Wpisów z datą z tego miesiąca nie będzie można dodawać, edytować, zatwierdzać ani usuwać. Najpierw dodaj wszystkie paragony.', closeMonthOpenItems:'Wpisy nieopłacone lub niezatwierdzone w tym miesiącu: {n}. Po zamknięciu nie będzie można ich zmienić.', closeMonthUnderstand:'Rozumiem i sprawdziłem(-am) ten miesiąc.', closeMonthConfirm:'Zamknij: {m}', closeMonthCancel:'Anuluj', monthClosedForever:'{m} jest zamknięty na zawsze.', monthClosedCurrent:'{m} jest zamknięty. Właściciel może go otworzyć do końca miesiąca.', monthCloseTooLate:'Tego miesiąca nie można już otworzyć.',
         taxRateBadgeLabel:'Stawka', taxRateOwnerOnlyNote:'Tylko właściciel workspace może to zmienić.', taxRateSaved:'Stawka podatkowa zapisana.',
         newProjectTitle:'Nowy projekt', newProjectNameLabel:'Projekt (np. klient / adres)', newProjectContractLabel:'Kwota umowy (opcjonalnie)', newProjectContractHint:'Wpisz ją, a na karcie zobaczysz, ile klient jeszcze jest winien.', btnCreateProject:'Utwórz', optNewProject:'+ Nowy projekt…', projContract:'umowa', projReceived:'otrzymano', projRemaining:'do zapłaty', projPaidInFull:'opłacono w całości', btnQuickExpense:'Wydatek z paragonem', qeTitle:'Wydatek z paragonem', qeTakePhoto:'Zrób zdjęcie paragonu', qeRetake:'Zrób ponownie', qeStatusSolo:'Zapisany jako zapłacony — paragon masz w ręku.', qeStatusPartner:'Zapisany jako zapłacony. Partner zobaczy go w „Do zatwierdzenia”.', approvalTitle:'Do zatwierdzenia — wpisy partnera', approvalSubtitle:'Sprawdź, co wpisał partner. Zatwierdzenie nie zmienia żadnego salda — pokazuje, że wpis został sprawdzony.', approvalMineWaiting:'Twoich wpisów czeka na partnera: {n}.', btnApprove:'Zatwierdzam', noApprovals:'Nic do zatwierdzenia — wszystkie wpisy partnera są sprawdzone.', approvalBadge:'⏳ niezatwierdzony', approvalBadgeTitle:'Partner jeszcze nie zatwierdził', whatsNewQuickTitle:'Wydatek z paragonem — cztery dotknięcia', whatsNewQuickDesc:'Panel → „Wydatek z paragonem”: zdjęcie, kwota, projekt, zapisz. Zapisuje się jako zapłacony. Zdjęcia są zmniejszane przed wysłaniem, więc działa szybko nawet na mobilnym internecie.', whatsNewProjectTitle:'Nowy projekt prosto z formularza', whatsNewProjectDesc:'Wybierz „+ Nowy projekt…” na liście projektów. Dodaj kwotę umowy — karta pokaże, ile wpłynęło i ile jeszcze do zapłaty.', whatsNewApprovalTitle:'Wspólnik zatwierdza Twoje wpisy', whatsNewApprovalDesc:'Jeśli masz wspólnika, każdy z was widzi nowe wpisy drugiego w „Do zatwierdzenia”. Nie zmienia to żadnego salda — pokazuje, co zostało sprawdzone. Teraz możesz też oznaczać wpisy wspólnika jako zapłacone.', projectExists:'Projekt o tej nazwie już istnieje.', newCategoryPrompt:'Nazwa kategorii:',
         deleteProjectConfirm:'Usunąć projekt "{name}"? Tej operacji nie można cofnąć.', projectDeleted:'Projekt usunięty.', deleteProjectTitle:'Usuń projekt',
@@ -1030,9 +1060,10 @@
         deleteRequestsTitle:'Запити на видалення, що очікують', btnApprove:'Схвалити', btnReject:'Відхилити', rejectTxConfirm:'Відхилити цей запис? Він перестане враховуватись у підсумках. Відновити його не можна, лише додати новий.', rejectTxFailed:'Не вдалося відхилити: запис уже схвалено або відхилено. Список оновлено.',
         deleteRequestConfirm:'У вас немає прав видалити це напряму. Надіслати запит на видалення власнику робочого простору?',
         deleteRequestSent:'Запит на видалення надіслано власнику.', deleteRequestDuplicate:'Запит на видалення цієї транзакції вже очікує.',
-        reportGenerated:'Звіт завантажено.',receiptUploadFailed:'Не вдалося прикріпити чек. Транзакцію не збережено — спробуйте ще раз.',captchaNotReady:'Перевірка безпеки ще завантажується, спробуйте за мить.',repTitle:'Звіт', repRate:'ставка', repTotalRow:'РАЗОМ', monthLockConfirm:'Заблокувати поточний місяць? Зміни транзакцій цього місяця більше не будуть можливі.',
-        monthAlreadyLocked:'Цей місяць вже заблокований.', monthLockedBadge:'Цей місяць заблоковано — зміни більше не можливі.', monthLockedSuccess:'Місяць заблоковано.',
+        reportGenerated:'Звіт завантажено.',receiptUploadFailed:'Не вдалося прикріпити чек. Транзакцію не збережено — спробуйте ще раз.',captchaNotReady:'Перевірка безпеки ще завантажується, спробуйте за мить.',repTitle:'Звіт', repRate:'ставка', repTotalRow:'РАЗОМ',
+        monthAlreadyLocked:'Цей місяць вже заблокований.', monthLockedSuccess:'Місяць заблоковано.',
         monthUnlockConfirm:'Розблокувати поточний місяць? Транзакції цього місяця знову можна буде додавати й редагувати.', monthUnlockedSuccess:'Місяць розблоковано.',
+        closeMonthTitle:'Закриття місяця', closeMonthPick:'Який місяць ви закриваєте?', closeMonthChoose:'Виберіть місяць', closeMonthLockedTag:'вже закрито', closeMonthCurrentTag:'ще триває', closeMonthForever:'{m} буде закрито назавжди. Відкрити його знову не можна.', closeMonthCurrent:'{m} ще триває. Його можна відкрити знову до кінця місяця. Потім він залишиться закритим назавжди.', closeMonthEffect:'Записи з датою цього місяця не можна буде додавати, змінювати, підтверджувати чи видаляти. Спочатку додайте всі чеки.', closeMonthOpenItems:'Неоплачені або непідтверджені записи цього місяця: {n}. Після закриття змінити їх не можна.', closeMonthUnderstand:'Я розумію і перевірив(-ла) цей місяць.', closeMonthConfirm:'Закрити: {m}', closeMonthCancel:'Скасувати', monthClosedForever:'{m} закрито назавжди.', monthClosedCurrent:'{m} закрито. Власник може відкрити його до кінця місяця.', monthCloseTooLate:'Цей місяць уже не можна відкрити.',
         taxRateBadgeLabel:'Ставка', taxRateOwnerOnlyNote:'Лише власник робочого простору може це змінити.', taxRateSaved:'Податкову ставку збережено.',
         newProjectTitle:'Новий проєкт', newProjectNameLabel:'Проєкт (напр. клієнт / адреса об’єкта)', newProjectContractLabel:'Сума договору (необов’язково)', newProjectContractHint:'Вкажіть її — і на картці буде видно, скільки клієнт ще винен.', btnCreateProject:'Створити', optNewProject:'+ Новий проєкт…', projContract:'договір', projReceived:'отримано', projRemaining:'залишилось', projPaidInFull:'оплачено повністю', btnQuickExpense:'Витрата з чеком', qeTitle:'Витрата з чеком', qeTakePhoto:'Сфотографувати чек', qeRetake:'Переробити фото', qeStatusSolo:'Записується як сплачена — чек у вас на руках.', qeStatusPartner:'Записується як сплачена. Партнер побачить її в «На підтвердження».', approvalTitle:'На підтвердження — записи партнера', approvalSubtitle:'Перевірте, що вніс партнер. Підтвердження не змінює жодного балансу — лише показує, що запис перевірено.', approvalMineWaiting:'Ваших записів чекає на партнера: {n}.', btnApprove:'Підтверджую', noApprovals:'Нічого підтверджувати — усі записи партнера перевірено.', approvalBadge:'⏳ не підтверджено', approvalBadgeTitle:'Партнер ще не підтвердив', whatsNewQuickTitle:'Витрата з чеком — чотири дотики', whatsNewQuickDesc:'Панель → «Витрата з чеком»: фото, сума, проєкт, зберегти. Записується як сплачена. Фото зменшуються перед відправкою, тож працює швидко навіть на мобільному інтернеті.', whatsNewProjectTitle:'Новий проєкт просто з форми', whatsNewProjectDesc:'Оберіть «+ Новий проєкт…» у списку проєктів. Вкажіть суму договору — картка покаже, скільки надійшло і скільки ще винні.', whatsNewApprovalTitle:'Партнер підтверджує ваші записи', whatsNewApprovalDesc:'Якщо у вас є партнер, кожен бачить нові записи іншого в «На підтвердження». Це не змінює жодного балансу — лише показує, що перевірено. Тепер ви також можете позначати записи партнера як сплачені.', projectExists:'Проєкт з такою назвою вже існує.', newCategoryPrompt:'Назва категорії:',
         deleteProjectConfirm:'Видалити проєкт "{name}"? Цю дію не можна скасувати.', projectDeleted:'Проєкт видалено.', deleteProjectTitle:'Видалити проєкт',
@@ -1078,7 +1109,7 @@
       projects:[],
       categories:[],
       deleteRequests:[],
-      monthLocked:false,
+      lockedMonths:[],
       editId:null,
       receiptText:'',
       pinEnabled:false
@@ -1810,29 +1841,43 @@
       renderDeleteRequests();
     };
 
-    function currentYearMonth(){ return new Date().toISOString().slice(0,7); }
+    // Months follow Europe/Warsaw, same as the locked_months policies.
+    function currentYearMonth(){ return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' }).slice(0,7); }
+    function previousYearMonth(){
+      const [y, m] = currentYearMonth().split('-').map(Number);
+      return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
+    }
+    function monthLabel(ym){
+      const locale = state.lang === 'uk' ? 'uk-UA' : state.lang === 'pl' ? 'pl-PL' : 'en-GB';
+      const name = new Date(ym + '-15').toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
 
+    // Only the two months the owner can act on: current and previous.
     async function checkMonthLocked(){
       const { data, error } = await supabaseClient
         .from('locked_months')
         .select('year_month')
         .eq('org_id', state.orgId)
-        .eq('year_month', currentYearMonth())
-        .maybeSingle();
-      if (error) { console.warn('Could not check month lock status:', error.message); return; }
-      state.monthLocked = !!data;
+        .in('year_month', [previousYearMonth(), currentYearMonth()]);
+      if (error) { console.warn('Could not check month lock status:', error.message); return false; }
+      state.lockedMonths = data.map(r => r.year_month).sort();
+      return true;
     }
 
     function renderMonthLockUI(){
+      const t = i18n[state.lang];
+      const cur = currentYearMonth();
       const badge = $('monthLockedBadge');
+      badge.textContent = state.lockedMonths.map(ym => (ym === cur ? t.monthClosedCurrent : t.monthClosedForever).replace('{m}', monthLabel(ym))).join(' ');
+      badge.classList.toggle('hidden', !state.lockedMonths.length);
       const btn = $('lockMonth');
-      const unlockBtn = $('unlockMonth');
-      if (!badge || !btn) return;
-      badge.classList.toggle('hidden', !state.monthLocked);
-      btn.disabled = state.monthLocked;
-      btn.classList.toggle('opacity-50', state.monthLocked);
-      btn.classList.toggle('cursor-not-allowed', state.monthLocked);
-      if (unlockBtn) unlockBtn.classList.toggle('hidden', !(state.monthLocked && state.role === 'owner'));
+      const allLocked = [previousYearMonth(), cur].every(ym => state.lockedMonths.includes(ym));
+      btn.disabled = allLocked;
+      btn.classList.toggle('opacity-50', allLocked);
+      btn.classList.toggle('cursor-not-allowed', allLocked);
+      btn.classList.toggle('hidden', state.role !== 'owner');
+      $('unlockMonth').classList.toggle('hidden', !(state.lockedMonths.includes(cur) && state.role === 'owner'));
     }
 
     function renderDeleteRequests(){
@@ -3484,41 +3529,88 @@
       location.href = `mailto:?subject=${subject}&body=${body}`;
     });
 
+    // Closing a month. A past month can never be reopened (locked_months_delete
+    // policy), so nothing is preselected and the owner has to confirm.
+    function renderCloseMonthWarning(){
+      const t = i18n[state.lang];
+      const ym = $('closeMonthSelect').value;
+      const isCurrent = ym === currentYearMonth();
+      $('closeMonthWarning').classList.toggle('hidden', !ym);
+      $('closeMonthUnderstand').checked = false;
+      $('closeMonthUnderstand').disabled = !ym;
+      $('closeMonthSubmit').disabled = true;
+      $('closeMonthSubmit').textContent = ym ? t.closeMonthConfirm.replace('{m}', monthLabel(ym)) : t.closeMonthTitle;
+      if (!ym) return;
+      $('closeMonthHeadline').textContent = (isCurrent ? t.closeMonthCurrent : t.closeMonthForever).replace('{m}', monthLabel(ym));
+      // These stay frozen as they are: the lock refuses "mark paid" and "approve" too.
+      const open = state.txs.filter(x => String(x.date).startsWith(ym) && x.status !== 'rejected'
+        && (x.status === 'pending' || (hasPartner() && !x.approvedAt))).length;
+      $('closeMonthOpenItems').textContent = t.closeMonthOpenItems.replace('{n}', open);
+      $('closeMonthOpenItems').classList.toggle('hidden', !open);
+    }
+
     $('lockMonth').addEventListener('click', async () => {
       if (state.role !== 'owner') return;
-      if (state.monthLocked) { alert(i18n[state.lang].monthAlreadyLocked || 'This month is already locked.'); return; }
-      if (!confirm(i18n[state.lang].monthLockConfirm || 'Lock the current month? No further changes will be possible for transactions dated in this month.')) return;
+      if (!await checkMonthLocked()) { notifyError('Could not check month lock status.'); return; }
+      renderMonthLockUI();
+      const t = i18n[state.lang];
+      const cur = currentYearMonth();
+      $('closeMonthSelect').innerHTML = `<option value="">${t.closeMonthChoose}</option>` + [previousYearMonth(), cur].map(ym => {
+        const locked = state.lockedMonths.includes(ym);
+        const tag = locked ? t.closeMonthLockedTag : ym === cur ? t.closeMonthCurrentTag : '';
+        return `<option value="${ym}"${locked ? ' disabled' : ''}>${monthLabel(ym)}${tag ? ' (' + tag + ')' : ''}</option>`;
+      }).join('');
+      renderCloseMonthWarning();
+      $('closeMonthModal').classList.remove('hidden');
+      $('closeMonthModal').classList.add('flex');
+    });
+    $('closeCloseMonthModal').addEventListener('click', () => closeModal('closeMonthModal'));
+    $('closeMonthCancel').addEventListener('click', () => closeModal('closeMonthModal'));
+    $('closeMonthSelect').addEventListener('change', renderCloseMonthWarning);
+    $('closeMonthUnderstand').addEventListener('change', (e) => { $('closeMonthSubmit').disabled = !e.target.checked; });
+
+    $('closeMonthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = i18n[state.lang];
+      const ym = $('closeMonthSelect').value;
+      if (state.role !== 'owner' || !ym || !$('closeMonthUnderstand').checked) return;
+      $('closeMonthSubmit').disabled = true;
       const { error } = await supabaseClient.from('locked_months').insert({
         org_id: state.orgId,
-        year_month: currentYearMonth(),
+        year_month: ym,
         locked_by: state.user.id
       });
-      if (error) {
-        if (error.code === '23505') { state.monthLocked = true; renderMonthLockUI(); alert(i18n[state.lang].monthAlreadyLocked || 'This month is already locked.'); return; }
+      if (error && error.code !== '23505') {
+        $('closeMonthSubmit').disabled = false;
         notifyError('Could not lock month.', error);
         return;
       }
-      state.monthLocked = true;
+      if (!state.lockedMonths.includes(ym)) state.lockedMonths = [...state.lockedMonths, ym].sort();
       renderMonthLockUI();
-      alert(i18n[state.lang].monthLockedSuccess || 'Month locked.');
+      closeModal('closeMonthModal');
+      alert(error ? t.monthAlreadyLocked : t.monthLockedSuccess);
     });
 
     $('unlockMonth').addEventListener('click', async () => {
-      if (state.role !== 'owner') return;
-      if (!state.monthLocked) return;
-      if (!confirm(i18n[state.lang].monthUnlockConfirm || 'Unlock the current month? Transactions dated in this month can be added and edited again.')) return;
-      const { error } = await supabaseClient
+      const t = i18n[state.lang];
+      const ym = currentYearMonth();
+      if (state.role !== 'owner' || !state.lockedMonths.includes(ym)) { renderMonthLockUI(); return; }
+      if (!confirm(t.monthUnlockConfirm)) return;
+      const { data, error } = await supabaseClient
         .from('locked_months')
         .delete()
         .eq('org_id', state.orgId)
-        .eq('year_month', currentYearMonth());
+        .eq('year_month', ym)
+        .select('year_month');
       if (error) {
         notifyError('Could not unlock month.', error);
         return;
       }
-      state.monthLocked = false;
+      // RLS refuses silently (0 rows), e.g. when the month ended meanwhile.
+      if (!data.length) { await checkMonthLocked(); renderMonthLockUI(); alert(t.monthCloseTooLate); return; }
+      state.lockedMonths = state.lockedMonths.filter(x => x !== ym);
       renderMonthLockUI();
-      alert(i18n[state.lang].monthUnlockedSuccess || 'Month unlocked.');
+      alert(t.monthUnlockedSuccess);
     });
 
     $('saveEdit').addEventListener('click', async () => {
