@@ -16,3 +16,12 @@ for (const page of ['index.html', 'app.html', 'demo.html']) {
     assert.deepEqual(html.match(/phc_[A-Za-z0-9]+/g), [EXPECTED]);
   });
 }
+
+for (const page of ['index.html', 'app.html', 'demo.html']) {
+  test(`${page}: no screen recording and no element text in analytics`, () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    const init = html.match(/posthog\.init\('phc_[\s\S]*?\}\);/)[0];
+    assert.match(init, /disable_session_recording: true/);
+    assert.match(init, /mask_all_text: true/);
+  });
+}
