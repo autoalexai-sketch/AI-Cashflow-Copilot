@@ -9,6 +9,7 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const MIGRATION = path.join(__dirname, '../supabase/migrations/20261229_month_lock_check_new_date.sql');
+const FINAL = path.join(__dirname, '../supabase/migrations/20261229_locked_month_is_final.sql');
 const ROLLBACK = MIGRATION.replace(/\.sql$/, '.rollback.sql');
 
 function findPgBin() {
@@ -103,6 +104,55 @@ test('month lock', { skip }, async t => {
       ok(fs.readFileSync(ROLLBACK, 'utf8'));
       ok("update public.transactions set date = '2026-11-30' where id = 2");
       refused('update public.transactions set amount = 1 where id = 1');
+    });
+    // locked_months policies, checked as the signed-in owner under RLS.
+    const OWNER = "'00000000-0000-0000-0000-000000000001'";
+    const month = back => `to_char((now() at time zone 'Europe/Warsaw') - interval '${back} month', 'YYYY-MM')`;
+    const resetPolicies = (file = FINAL) => {
+      ok(`${FIXTURE}
+        create schema if not exists auth;
+        create or replace function auth.uid() returns uuid language sql as $$ select nullif(current_setting('t.uid', true), '')::uuid $$;
+        create function public.is_org_owner(o uuid) returns boolean language sql as $$ select o = ${ORG} and auth.uid() = ${OWNER} $$;
+        alter table public.locked_months add column locked_by uuid;
+        alter table public.locked_months enable row level security;
+        create policy locked_months_select on public.locked_months for select using (true);
+        grant usage on schema public, auth to authenticated;
+        grant select, insert, delete on public.locked_months to authenticated;`);
+      ok(fs.readFileSync(file, 'utf8'));
+    };
+    const as = (uid, sql) => `set role authenticated; set t.uid = ${uid}; ${sql}`;
+    const lock = (ym, uid = OWNER) => as(uid, `insert into public.locked_months values (${ORG}, ${ym}, ${uid})`);
+    const unlock = ym => as(OWNER, `delete from public.locked_months where year_month = ${ym}`);
+    const denied = sql => { const r = psql(sql); assert.notEqual(r.status, 0); assert.match(r.stderr, /row-level security/); };
+    const count = () => ok('select count(*) from public.locked_months');
+
+    await t.test('the owner can lock the current and the previous month only', () => {
+      resetPolicies();
+      ok(lock(month(0)));
+      ok(lock(month(1)));
+      denied(lock(month(2)));
+      denied(lock(month(-1)));
+      denied(lock("'9999-99'"));
+      assert.equal(count(), '2');
+    });
+    await t.test('a member who is not the owner cannot lock', () => {
+      resetPolicies();
+      denied(lock(month(0), "'00000000-0000-0000-0000-000000000002'"));
+    });
+    await t.test('the current month can be unlocked, a past one never', () => {
+      resetPolicies();
+      ok(lock(month(0)));
+      ok(lock(month(1)));
+      ok(unlock(month(0)));
+      ok(unlock(month(1)));
+      assert.equal(ok('select year_month from public.locked_months'), ok(`select ${month(1)}`));
+    });
+    await t.test('rollback of the final-month policies lets a past month be unlocked again', () => {
+      resetPolicies();
+      ok(lock(month(1)));
+      ok(fs.readFileSync(FINAL.replace(/\.sql$/, '.rollback.sql'), 'utf8'));
+      ok(unlock(month(1)));
+      assert.equal(count(), '0');
     });
   } finally {
     spawnSync(path.join(bin, 'pg_ctl'), ['-D', data, '-m', 'immediate', '-w', 'stop'], { env, stdio: 'ignore' });
