@@ -238,6 +238,19 @@
       } catch (e) { /* analytics must never break navigation */ }
     }, true);
   </script>
+  <script>
+    // Carry utm_* tags from this page to /app and /demo links. They stay in the
+    // address only (nothing is stored), so the source survives when the visitor
+    // accepts analytics later. A link's own utm_* tags win.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="/app"], a[href^="/demo"]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('utm_') !== -1) return;
+      var tags = location.search.slice(1).split('&').filter(function (p) { return p.indexOf('utm_') === 0; });
+      if (tags.length) a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + tags.join('&'));
+    }, true);
+  </script>
 </head>
 <body>
 

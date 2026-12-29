@@ -164,6 +164,7 @@
     // stub that queues calls, so init can safely wait until the page is loaded
     // and the browser is idle: nothing is lost, the queue flushes on arrival.
     var sbPostHogStarted = false;
+    var sbPhQueue = []; // ph() calls made before init, sent only once consent is given
     function sbStartPostHog(){
       if (sbPostHogStarted) return;
       sbPostHogStarted = true;
@@ -176,6 +177,7 @@
         disable_session_recording: true,
         mask_all_text: true
       });
+      sbPhQueue.splice(0).forEach(function (c) { try { posthog[c[0]].apply(posthog, c.slice(1)); } catch (e) {} });
       // Пользователь мог войти раньше, чем инициализировалась аналитика.
       try { if (window.state && state.user) posthog.identify(state.user.id, { email: state.user.email }); } catch (e) {}
     }
@@ -1199,6 +1201,10 @@
         const args = Array.prototype.slice.call(arguments, 1);
         if (window.posthog && typeof window.posthog[method] === 'function') {
           window.posthog[method].apply(window.posthog, args);
+        } else if (localStorage.getItem('sb_cookie_consent') !== 'rejected' && sbPhQueue.length < 20) {
+          // Not started yet (page still loading or no answer to the banner):
+          // keep it in memory, otherwise the first login after sign-up is lost.
+          sbPhQueue.push([method].concat(args));
         }
       } catch (e) { /* аналитика не критична */ }
     }
@@ -1311,6 +1317,7 @@
           const row = Array.isArray(data) ? data[0] : data;
           state.orgId = row.out_org_id;
           state.role = row.out_role;
+          ph('capture', 'signup_completed', { via: 'invite' });
           return;
         }
         // Known invite errors: do NOT fall through to creating an empty
@@ -1352,6 +1359,9 @@
 
       state.orgId = org.id;
       state.role = 'owner';
+      // First login with a confirmed e-mail. Runs once per account: from now on
+      // the membership exists and this function returns early.
+      ph('capture', 'signup_completed', { via: 'new' });
     }
 
     async function loadTaxRate(){
@@ -1988,9 +1998,14 @@
         return;
       }
       try {
-        const { error } = await supabaseClient.auth.signUp({ email, password, options: { captchaToken: getCaptchaToken() } });
+        const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { captchaToken: getCaptchaToken() } });
         if (error) showAuthError(error.message);
-        else showAuthSuccess('Registered. Check your email to confirm, then log in.');
+        else {
+          showAuthSuccess('Registered. Check your email to confirm, then log in.');
+          // For an address that is already registered Supabase answers with a
+          // fake user without identities: not a new sign-up.
+          if (data.user && (data.user.identities || []).length) ph('capture', 'signup_requested');
+        }
         resetCaptcha();
       } catch (e) {
         showAuthError('Could not reach the server: ' + e.message);
