@@ -166,7 +166,11 @@
       posthog.init('phc_mraT3w4Zk57A9qqLysCweuZ6GzNugbHgoK5QDyDKsJTn', {
         api_host: 'https://eu.i.posthog.com',
         defaults: '2026-01-30',
-        capture_performance: false
+        capture_performance: false,
+        // The privacy policy promises no amounts or receipts in analytics: no screen
+        // recording, and clicks are sent without the text of the element.
+        disable_session_recording: true,
+        mask_all_text: true
       });
       // Пользователь мог войти раньше, чем инициализировалась аналитика.
       try { if (window.state && state.user) posthog.identify(state.user.id, { email: state.user.email }); } catch (e) {}
