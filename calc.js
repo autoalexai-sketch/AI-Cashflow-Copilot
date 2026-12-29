@@ -50,6 +50,34 @@
     };
   }
 
+  // One month ('YYYY-MM') of the shared books.
+  //   month:      what this month added (totals up to its end minus totals up
+  //               to the end of the month before), so the months always add up
+  //               exactly to the running totals, reserve and rounding included.
+  //               After earlier profit a loss-making month lowers the reserve:
+  //               its reserve is negative.
+  //   cumulative: totals from the start up to the end of the month.
+  function monthReport(txs, opts, ym) {
+    var upTo = function (last) { return txs.filter(function (t) { var m = String(t.date || '').slice(0, 7); return last ? m <= ym : m < ym; }); };
+    var end = computeTotals(upTo(true), opts), start = computeTotals(upTo(false), opts);
+    var minus = function (a, b) { return fromCents(toCents(a) - toCents(b)); };
+    var partner = function (key) {
+      var a = end[key], b = start[key];
+      return { labor: minus(a.labor, b.labor), share: minus(a.share, b.share), total: minus(a.total, b.total) };
+    };
+    return {
+      month: {
+        income: minus(end.income, start.income),
+        expenses: minus(end.expenses, start.expenses),
+        reserve: minus(end.reserve, start.reserve),
+        distributable: minus(end.distributable, start.distributable),
+        partnerA: partner('partnerA'),
+        partnerB: partner('partnerB')
+      },
+      cumulative: end
+    };
+  }
+
   // Balance of one account from verified transactions.
   function accountBalance(txs, account) {
     return fromCents(txs
@@ -238,6 +266,7 @@
   var api = {
     signedAmount: signedAmount,
     computeTotals: computeTotals,
+    monthReport: monthReport,
     accountBalance: accountBalance,
     computeProjectSplit: computeProjectSplit,
     computeSplitByPeriods: computeSplitByPeriods,
